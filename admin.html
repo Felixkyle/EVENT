@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | KADIS Event Media</title>
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0C0F;--bg-2:#131519;--bg-3:#1A1D22;--bg-4:#20232A;--ink:#EDEEEC;--ink-dim:#9A9FA8;--amber:#D9772E;--amber-soft:#E8A15E;--wine:#C24D5C;--moss:#A9B84C;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 Manrope,sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+h1,h2{font-family:Sora,sans-serif;line-height:1.25}
+a{color:var(--amber-soft)}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.login{max-width:380px;margin:12vh auto;width:calc(100% - 32px)}
+label.l{display:block;margin:14px 0 6px;font:700 11px 'Space Mono',monospace;color:var(--ink-dim)}
+input[type=email],input[type=password]{width:100%;padding:11px 12px;background:var(--bg-3);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit}
+button{font:700 13px Manrope,sans-serif;cursor:pointer;border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:var(--bg-3);color:var(--ink)}
+button.primary{background:var(--amber);border-color:var(--amber);color:#140a03}
+button:disabled{opacity:.55;cursor:default}
+.msg{margin-top:12px;font-size:13px;color:var(--wine);min-height:1em}.msg.ok{color:var(--moss)}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.top small{color:var(--ink-dim)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:16px;max-width:1200px;margin:0 auto}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink-dim);white-space:nowrap}
+nav a.on{background:var(--bg-3);color:var(--amber-soft);font-weight:700}
+.person{border-top:1px solid var(--line);padding:14px 0}
+.person b{overflow-wrap:anywhere}
+.roles{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.roles label{display:flex;gap:6px;align-items:center}
+.note{color:var(--ink-dim);margin:8px 0 12px}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}nav{flex-direction:row;overflow-x:auto}}
+</style>
+</head>
+<body>
+<form class="card login" id="login">
+  <h1 style="font-size:22px">KADIS Admin</h1>
+  <label class="l" for="email">EMAIL</label><input id="email" type="email" autocomplete="username" required>
+  <label class="l" for="pw">PASSWORD</label><input id="pw" type="password" autocomplete="current-password" required>
+  <button class="primary" id="go" style="width:100%;margin-top:18px" type="submit">Sign in</button>
+  <p class="msg" id="lmsg" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <div class="top"><div><b>KADIS Admin</b><br><small id="who"></small></div><button id="out" type="button">Sign out</button></div>
+  <div class="layout">
+    <nav id="menu" aria-label="Admin screens"></nav>
+    <main class="card" id="view"></main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://rsygjttdwptbxsgfievo.supabase.co', SUPABASE_KEY='sb_publishable_o3TGYm2cKC0D_fIWy6T7VA_SjpiYBIq';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLES={super_admin:'Super admin',editor:'Editor',shop_manager:'Shop manager',blogger:'Blogger',reviewer:'Reviewer'};
+/* id, label, roles allowed (Super admin always), step that builds it */
+const SCREENS=[
+  ['dashboard','Dashboard',Object.keys(ROLES),2],
+  ['staff','Staff',[],2],
+  ['blog','Blog',['editor','blogger'],4],
+  ['printing','Printing',['editor'],5],
+  ['outdoor','Outdoor Ads',['editor'],5],
+  ['tvradio','TV & Radio',['editor'],5],
+  ['stage','Stage, Sound & Lighting',['editor'],5],
+  ['rentals','Equipment Rentals',['editor'],5],
+  ['boxes','Special Boxes',['editor'],6],
+  ['shop','Shop',['shop_manager'],7],
+  ['orders','Orders',['shop_manager'],7],
+  ['sellers','Sellers',['reviewer'],8],
+  ['renters','Renters',['reviewer'],8]
+];
+let sb, me=null;
+const can=s=>me.roles.includes('super_admin')||s[2].some(r=>me.roles.includes(r));
+
+async function enter(user){
+  const {data,error}=await sb.from('profiles').select('id,email,roles').eq('id',user.id).single();
+  const problem=error?'Could not load your account: '+error.message
+    :!(data.roles||[]).some(r=>r in ROLES)?'This account has no staff role yet. Ask the Super admin.':'';
+  if(problem){await sb.auth.signOut();$('lmsg').textContent=problem;return}
+  me=data;
+  $('login').hidden=true;$('app').hidden=false;$('pw').value='';
+  $('who').textContent=me.email+' · '+me.roles.map(r=>ROLES[r]||r).join(', ');
+  route();
+}
+
+function route(){
+  if(!me)return;
+  const allowed=SCREENS.filter(can);
+  const s=allowed.find(x=>x[0]===location.hash.slice(1))||allowed[0];
+  $('menu').innerHTML=allowed.map(x=>`<a href="#${x[0]}" class="${x===s?'on':''}">${esc(x[1])}</a>`).join('');
+  const v=$('view');
+  if(s[0]==='staff')return staff();
+  let html=`<h2>${esc(s[1])}</h2>`;
+  if(s[0]==='dashboard'){
+    html+='<p class="note">Screens are switched on step by step. Choose one from the menu.</p>';
+    if(can(SCREENS[2]))html+='<p><a href="eventblogAdmin" target="_blank" rel="noopener">Open the current blog editor</a></p>';
+    if(can(SCREENS[9]))html+='<p><a href="Addproduct" target="_blank" rel="noopener">Open the current shop editor</a></p>';
+  }else{
+    html+=`<p class="note">This screen is built at step ${s[3]}.</p>`;
+  }
+  v.innerHTML=html;
+}
+
+async function staff(){
+  const v=$('view');
+  v.innerHTML='<h2>Staff</h2><p class="note">Loading…</p>';
+  const {data,error}=await sb.from('profiles').select('id,email,roles').order('created_at');
+  if(location.hash!=='#staff')return;
+  if(error){v.innerHTML=`<h2>Staff</h2><p class="msg">${esc(error.message)}</p>`;return}
+  v.innerHTML='<h2>Staff</h2><p class="note">To add a person, first create the login in Supabase (Authentication → Users), then tick roles here. To block someone, untick every role. Remove or block any account you do not recognise.</p>'+
+    data.map(p=>`<form class="person" data-id="${esc(p.id)}"><b>${esc(p.email)}</b>${p.id===me.id?' (you)':''}
+      <div class="roles">${Object.entries(ROLES).map(([k,n])=>`<label><input type="checkbox" value="${k}" ${(p.roles||[]).includes(k)?'checked':''}>${n}</label>`).join('')}</div>
+      <button type="submit">Save roles</button> <span class="msg" role="status"></span></form>`).join('');
+  v.querySelectorAll('form.person').forEach(f=>f.onsubmit=async e=>{
+    e.preventDefault();
+    const btn=f.querySelector('button'), msg=f.querySelector('.msg');
+    const ticked=[...f.querySelectorAll('input:checked')].map(i=>i.value);
+    const old=(data.find(p=>p.id===f.dataset.id).roles)||[];
+    const roles=ticked.concat(old.filter(r=>!(r in ROLES)));
+    if(f.dataset.id===me.id&&!roles.includes('super_admin')&&!confirm('Remove Super admin from your own account?'))return;
+    btn.disabled=true;msg.textContent='';
+    const {error}=await sb.rpc('set_roles',{target:f.dataset.id,new_roles:roles});
+    btn.disabled=false;
+    msg.className='msg'+(error?'':' ok');msg.textContent=error?error.message:'Saved';
+    if(error)return;
+    data.find(p=>p.id===f.dataset.id).roles=roles;
+    if(f.dataset.id===me.id)location.reload();
+  });
+}
+
+if(!window.supabase){
+  $('lmsg').textContent='Could not load the sign-in library. Check your internet connection and refresh.';
+  $('go').disabled=true;
+}else{
+  sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  sb.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user)});
+}
+$('login').onsubmit=async e=>{
+  e.preventDefault();$('lmsg').textContent='';$('go').disabled=true;
+  const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});
+  $('go').disabled=false;
+  if(error){$('lmsg').textContent='Sign in failed: '+error.message;return}
+  enter(data.user);
+};
+$('out').onclick=async()=>{await sb.auth.signOut();location.hash='';location.reload()};
+window.addEventListener('hashchange',route);
+</script>
+</body>
+</html>

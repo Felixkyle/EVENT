@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--SEO-->
+<title>Blog — Media, Events & Rental Guides | KADIS.COM.NG</title>
+<meta name="description" content="Guides on event equipment rental, media production, livestreaming, weddings, corporate events and more from Kadis Events Media & Rentals, Abuja.">
+<link rel="canonical" href="https://eventmedia.kadisdigitals.com/blog.html">
+<meta property="og:type" content="website"><meta property="og:title" content="KADIS Blog — Media, Events & Rental Guides"><meta property="og:description" content="Guides on event equipment rental, media production, livestreaming and more, from jobs run across Abuja.">
+<!--/SEO-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0B0C0F;--bg-2:#131519;--bg-3:#1A1D22;--bg-4:#20232A;--ink:#EDEEEC;--ink-dim:#9A9FA8;--ink-dimmer:#5C616A;--line:rgba(255,255,255,.07);--line-bright:rgba(255,255,255,.13);--amber:#D9772E;--amber-soft:#E8A15E;--moss:#A9B84C;--wine:#C24D5C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:rgb(46,45,44);color:var(--ink);font-family:'Manrope',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;letter-spacing:-.02em}
+.mono{font-family:'Space Mono',monospace}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+::selection{background:var(--amber-soft);color:#111}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 15% 8%,rgba(217,119,46,.08),transparent 40%),radial-gradient(circle at 85% 25%,rgba(194,77,92,.05),transparent 35%),radial-gradient(circle at 50% 90%,rgba(169,184,76,.045),transparent 45%);pointer-events:none;z-index:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+.topbar{background:var(--bg-2);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-dim)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;flex-wrap:wrap}
+.topbar .dot{color:var(--amber-soft);margin-right:6px}
+.topbar-right{display:flex;gap:22px;align-items:center}
+/* dropdown menu used by nav.js */
+.nav-item{position:relative}
+.nav-item>a{display:block;white-space:nowrap}
+.nav-drop{display:none}
+.nav-links>a{margin-top:0!important}
+.nav-links .current>a,.nav-links>a.current{color:var(--amber-soft)}
+
+@media(min-width:1101px){
+  .nav-links{gap:16px}
+  .nav-drop{position:absolute;top:100%;left:0;width:260px;max-height:70vh;overflow-y:auto;background:var(--bg-3);border:1px solid var(--line-bright);border-radius:12px;padding:8px;z-index:60}
+  .nav-item:hover>.nav-drop,.nav-item:focus-within>.nav-drop{display:block}
+  .nav-drop a{display:block;padding:8px 10px;font-size:11.5px;border-radius:7px}
+  .nav-drop a:hover{background:var(--bg-4)}
+}
+@media(max-width:1100px){
+  .nav-links{max-height:75vh;overflow-y:auto}
+}
+.topbar-right .mono{color:var(--amber-soft);font-weight:700}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,12,15,.82);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:13.5px;font-weight:600;color:var(--ink-dim)}
+.nav-links a{padding:6px 0;transition:color .2s}.nav-links a:hover{color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn-primary{background:var(--amber);color:#0B0C0F;font-weight:700;font-size:13.5px;padding:11px 20px;border-radius:10px;box-shadow:0 8px 22px rgba(217,119,46,.22);transition:transform .25s,background .25s;white-space:nowrap;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);background:var(--amber-soft)}
+.btn-ghost{border:1px solid var(--line-bright);color:var(--ink);font-weight:700;font-size:13.5px;padding:13px 22px;border-radius:10px;transition:all .25s;display:flex;align-items:center;gap:8px}
+.btn-ghost:hover{border-color:var(--amber);background:rgba(217,119,46,.06);transform:translateY(-2px)}
+.btn-dark{background:var(--bg-4);color:var(--ink);font-weight:700;font-size:13.5px;padding:11px 20px;border-radius:10px;border:1px solid var(--line-bright);transition:all .25s;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn-dark:hover{border-color:var(--amber);color:var(--amber-soft);transform:translateY(-2px)}
+.nav-toggle{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line-bright);background:transparent;cursor:pointer;padding:0}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink)}
+@media(max-width:1100px){.nav-toggle{display:flex}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg-3);border-bottom:1px solid var(--line-bright);padding:6px 20px 24px}nav.menu-open .nav-links{display:flex}.nav-links a{padding:14px 4px;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.nav-actions .btn-dark{display:none}.nav-inner{height:66px}.wrap{padding:0 20px}}
+.crumb{padding:18px 0 0;font-size:12.5px;color:var(--ink-dimmer)}
+.crumb a:hover{color:var(--amber-soft)}
+.blog-hero{padding:44px 0 10px}
+.em-hero-text{margin-left:10px;color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono';font-size:12px;letter-spacing:.08em;color:var(--amber-soft);background:rgba(217,119,46,.08);border:1px solid rgba(217,119,46,.25);padding:7px 14px;border-radius:100px;margin-bottom:20px}
+.eyebrow::before{content:'●';color:var(--moss);font-size:8px}
+.blog-hero h1{font-size:44px;line-height:1.08;font-weight:800;margin-bottom:14px;max-width:720px}
+.grad{background:linear-gradient(100deg,var(--amber) 10%,var(--wine) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:16px;color:whitesmoke;max-width:560px;line-height:1.65}
+@media(max-width:700px){.blog-hero h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* post cards */
+.grid{padding:50px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.pc{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .22s,transform .22s}
+.pc:hover{border-color:rgba(217,119,46,.4);transform:translateY(-3px)}
+.pc:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.pc-img{aspect-ratio:16/10;background:var(--bg-3);overflow:hidden}
+.pc-img img{width:100%;height:100%;object-fit:cover}
+.pc-b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pc-c{font-family:'Space Mono';font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--amber-soft)}
+.pc h2{font:700 19px/1.3 'Sora';letter-spacing:-.01em}
+.pc p{font-size:13.5px;color:var(--ink-dim);line-height:1.7}
+.pc-m{margin-top:auto;padding-top:6px;font-size:12px;color:var(--ink-dimmer);display:flex;justify-content:space-between}
+.pc-m b{color:var(--amber-soft);font-weight:700}
+.empty{color:var(--ink-dim);font-size:14.5px;padding:30px 4px;line-height:1.7}
+.cta-band{background:linear-gradient(120deg,rgba(217,119,46,.12),rgba(194,77,92,.06));border:1px solid rgba(217,119,46,.22);border-radius:24px;padding:52px;text-align:center;margin:70px 0}
+.cta-band h2{font-size:26px;margin-bottom:12px}
+.cta-band p{color:var(--ink-dim);margin:0 auto 26px;max-width:480px}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);background:var(--bg-2)}
+.foot-promo{background:linear-gradient(115deg,rgba(217,119,46,.1),rgba(169,184,76,.04));border-bottom:1px solid var(--line);padding:22px 0}
+.foot-promo .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.foot-promo p{font-size:13.5px;color:var(--ink-dim);max-width:760px;line-height:1.7}.foot-promo b{color:var(--ink)}
+/* full footer (copied from index.html) */
+.foot-main{padding: 50px 0 36px;}
+.foot-grid{display: grid; grid-template-columns: 1.3fr repeat(6, 1fr); gap: 24px; grid-template-columns: 1.3fr 1fr 1fr 1fr 0.8fr 0.8fr 0.9fr;}
+.foot-col h5{font-size: 12.5px; color: var(--ink); margin-bottom: 16px; font-family: 'Space Mono'; letter-spacing: .05em; text-transform: uppercase;}
+.foot-col a{display: block; font-size: 13px; color: var(--ink-dim); margin-bottom: 10px; transition: color .2s;}
+.foot-col a:hover{color: var(--amber-soft);}
+.social-row{display: flex; gap: 10px;}
+.social-row a{width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line-bright); display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--ink-dim); transition: all .2s;}
+.social-row a:hover{border-color: var(--amber); color: var(--amber-soft); transform: translateY(-2px);}
+.logo{display: flex; align-items: center; gap: 10px; font-family: 'Sora'; font-weight: 800; font-size: 22px;}
+.logo img{height: 32px;}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot-bottom{padding:22px 0;display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-dimmer);flex-wrap:wrap;gap:16px;align-items:center}
+.wa-float{position:fixed;bottom:26px;right:26px;z-index:70;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C4A);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(37,211,102,.35);font-size:26px;color:#fff}
+/*POSTCSS*/
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div><span class="dot">●</span>Events & Media — book a shoot, a crew or gear, anywhere across Abuja</div>
+  <div class="topbar-right"><span class="mono">KADIS EVENTS</span><a class="mono" href="tel:08061379390">📞 0806 137 9390</a></div>
+</div></div>
+
+<nav><div class="wrap nav-inner">
+  <a href="index.html"><img src="images/kadis eventmedia.png" alt="Kadis" style="height:38px;width:auto;border-radius:8px"></a>
+  <div class="nav-links">
+    <a href="media.html">Media</a><a href="event.html">Events</a><a href="index.html#rentals">Rentals</a><a href="portfolio.html">Portfolio</a><a href="package.html">Packages</a><a href="index.html#about">About</a><a href="blog.html">Blog</a><a href="index.html#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+    <a class="btn-dark" href="https://wa.me/2348061379390?text=Hi%20Kadis%2C%20I%27d%20like%20to%20book%20or%20rent%20something.">Book / Rent Now</a>
+    <a class="btn-primary" href="https://wa.me/2348061379390?text=Hi%20Kadis%2C%20I%27d%20like%20a%20quote%20for%20media%2Fevents.">Request a Quote</a>
+  </div>
+</div></nav>
+
+<!--MAIN-->
+<div class="wrap crumb"><a href="index.html">Home</a> · Blog</div>
+
+<header class="wrap blog-hero">
+  <div class="em-hero-text">
+    <span class="eyebrow">KADIS BLOG</span>
+    <h1>Guides on media, events <span class="grad">and everything we rent out.</span></h1>
+    <p class="lede">Straight answers on equipment rental, event production and media coverage — written from jobs we've actually run across Abuja, not generic advice.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="posts" aria-live="polite"></div>
+  <div class="cta-band">
+    <h2>Have an event that needs covering, staging or equipping?</h2>
+    <p>Tell us the date, the occasion and what you need, and we'll get a crew, a quote or a gear list moving toward you.</p>
+    <div class="cta-buttons">
+      <a class="btn-primary" href="https://wa.me/2348061379390?text=Hi%20Kadis%2C%20I%27d%20like%20a%20quote%20for%20media%2Fevents.">Request a Quote →</a>
+      <a class="btn-ghost" href="index.html#rentals">Browse Equipment Rentals</a>
+      <a class="btn-dark" href="tel:08061379390">Call 0806 137 9390</a>
+    </div>
+  </div>
+</main>
+<!--/MAIN-->
+
+<footer>
+    <div class="foot-promo">
+      <div class="wrap">
+        <p><b>Ready to book?</b> — reach us by phone or WhatsApp for a quote on media, event production or
+          equipment rentals, anywhere within Abuja and 4 surrounding states.</p>
+        <a class="btn-primary" href="https://wa.me/2348061379390">Book Now →</a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="foot-main">
+        <div class="foot-grid">
+          <div class="foot-col">
+            <a class="logo" href="index.html" style="margin-bottom:16px;">
+              <img src="images/kadis eventmedia.png" alt="Kadis" style="height:38px; width:auto; border-radius:8px;">
+            </a>
+            <p style="color:var(--ink-dim); font-size:13px; line-height:1.7; max-width:260px;">Kadis Events,
+              Media & Rentals production, coverage and equipment rentals for weddings, corporates, conferences and
+              concerts across Abuja.</p>
+          </div>
+          <div class="foot-col">
+            <h5>Media</h5>
+            <a href="media.html#photography">Photography</a>
+            <a href="media.html#videography">Videography</a>
+            <a href="media.html#video-production">Video Production</a>
+            <a href="media.html#video-editing">Video Editing</a>
+            <a href="media.html#graphics-design">Graphics & Branding</a>
+            <a href="media.html#motion-graphics-animation">Motion Graphics & Animation</a>
+            <a href="media.html#advert-jingles">Advert/Jingles</a>
+            <a href="media.html#podcast-production">Podcast Production</a>
+            <a href="media.html#livestreaming">Livestreaming</a>
+            <a href="media.html#digital-marketing">Digital Marketing</a>
+            <a href="media.html#digital-printing">Digital Printing</a>
+            <a href="media.html#leads-generation">Leads Generation</a>
+            <a href="media.html#website-designing">Website Designing</a>
+            <a href="media.html#social-media-ads">Social Media Ads</a>
+          </div>
+          <div class="foot-col">
+            <h5>Events</h5>
+            <a href="event.html#event-planning-management">Event Planning</a>
+            <a href="event.html#conferences-summits">Corporate Events</a>
+            <a href="event.html#conferences-summits">Conferences</a>
+            <a href="event.html#weddings">Weddings</a>
+            <a href="event.html#concerts-shows">Concert & Shows</a>
+            <a href="event.html#product-launches">Product Launches</a>
+            <a href="event.html#event-production">Event Production</a>
+            <a href="event.html#event-decoration">Event Decoration</a>
+          </div>
+          <div class="foot-col">
+            <h5>Rentals</h5>
+            <a href="index.html#rentals">15-Inch Double Speakers</a>
+            <a href="index.html#rentals">Power Amplifiers</a>
+            <a href="index.html#rentals">Mixers</a>
+            <a href="index.html#rentals">Public Address Systems</a>
+            <a href="index.html#rentals">Mobile Speakers</a>
+            <a href="index.html#rentals">Microphones</a>
+            <a href="index.html#rentals">LED Screens</a>
+            <a href="index.html#rentals">Projectors</a>
+            <a href="index.html#rentals">Laptops</a>
+            <a href="index.html#rentals">Paper Printers</a>
+            <a href="index.html#rentals">Photo/Passport Printers</a>
+            <a href="index.html#rentals">Photocopiers</a>
+            <a href="index.html#rentals">Scanners</a>
+            <a href="index.html#rentals">Photo Cameras</a>
+            <a href="index.html#rentals">Video Cameras</a>
+            <a href="index.html#rentals">Mobile Power Tanks</a>
+            <a href="index.html#rentals">Ring Lights</a>
+            <a href="index.html#rentals">Tripods</a>
+            <a href="index.html#rentals">Drones</a>
+            <a href="index.html#rentals">Delivery Bikes</a>
+            <a href="index.html#rentals">Welding Machines</a>
+            <a href="index.html#rentals">Drilling Machines</a>
+            <a href="index.html#rentals">ICT Engineering Tools</a>
+            <a href="index.html#rentals">Satellite Trackers & Finders</a>
+            <a href="index.html#rentals">Walkie Talkies</a>
+            <a href="index.html#rentals">Garretts</a>
+            <a href="index.html#rentals">CCTV Cameras</a>
+            <a href="index.html#rentals">Routers & Switches</a>
+
+            <a href="package.html">Event Packages</a>
+          </div>
+          <div class="foot-col">
+            <h5>Company</h5>
+            <a href="index.html#about">About Us</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="blog.html">Blog</a>
+            <a href="#faqs">FAQs</a>
+          </div>
+          <div class="foot-col">
+            <h5>Contact</h5>
+            <a href="tel:08061379390">0806 137 9390</a>
+            <a href="tel:08024207231">0802 420 7231</a>
+            <a href="#">Head of Service, Block B, 8th Floor, Federal Secretariat, CBD/Maitama, Abuja</a>
+            <a href="#">Branch:</strong> Apo Ultra Modern Market, Apo, opposite Apo Shoprite, after
+              NNPC/Dankogi Junction,
+              Shop F1119 </a>
+            <a href="mailto:kadisdigitals@gmail.com">kadisdigitals@gmail.com</a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h5>Blog Categories</h5>
+          <a href="blog.html#post-event-equipment-rental-abuja">Event Equipment Rental in Abuja</a>
+          <a href="blog.html#post-audio-sound-system-rental">Audio & Sound System Rental</a>
+          <a href="blog.html#post-led-screen-projector-rental">LED Screen & Projector Rental</a>
+          <a href="blog.html#post-event-lighting-stage-production">Event Lighting & Stage Production</a>
+          <a href="blog.html#post-corporate-event-conference-solutions">Corporate Event & Conference Solutions</a>
+          <a href="blog.html#post-wedding-social-event-solutions">Wedding & Social Event Solutions</a>
+          <a href="blog.html#post-media-production-coverage">Media Production & Coverage</a>
+          <a href="blog.html#post-live-streaming-broadcasting">Live Streaming & Broadcasting</a>
+          <a href="blog.html#post-event-photography-videography">Event Photography & Videography</a>
+          <a href="blog.html#post-dj-equipment-entertainment-rentals">DJ Equipment & Entertainment Rentals</a>
+          <a href="blog.html#post-mc-compere-event-hosting">MC, Compere & Event Hosting</a>
+          <a href="blog.html#post-cctv-cameras-event-security">CCTV, Cameras & Event Security</a>
+          <a href="blog.html#post-power-backup-solutions-events">Power & Backup Solutions for Events</a>
+          <a href="blog.html#post-event-planning-management">Event Planning & Management</a>
+          <a href="blog.html#post-ict-digital-solutions-events">ICT & Digital Solutions for Events</a>
+          <a href="blog.html#post-kadis-events-rental-guides">KADIS Events & Rental Guides</a>
+        </div>
+        <div class="foot-col">
+          <h5>Blog Categories</h5>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:24px;">
+            <a href="blog.html#post-general-event-equipment-rental-production">General Event Equipment Rental &amp;
+              Production</a>
+            <a href="blog.html#post-sound-audio-pa-systems">Sound, Audio &amp; PA Systems</a>
+            <a href="blog.html#post-event-stage-lighting">Event &amp; Stage Lighting</a>
+            <a href="blog.html#post-lighting-t-stands-crank-stands">Lighting, T-Stands &amp; Crank Stands</a>
+            <a href="blog.html#post-truss-rigging">Truss &amp; Rigging</a>
+            <a href="blog.html#post-led-screens-visual-displays">LED Screens &amp; Visual Displays</a>
+            <a href="blog.html#post-projectors-projection-systems">Projectors &amp; Projection Systems</a>
+            <a href="blog.html#post-haze-smoke-fog-special-effects">Haze, Smoke, Fog &amp; Special Effects</a>
+            <a href="blog.html#post-stage-platform-event-structures">Stage, Platform &amp; Event Structures</a>
+            <a href="blog.html#post-cameras-photography-equipment">Cameras &amp; Photography Equipment</a>
+            <a href="blog.html#post-event-photography-videography">Event Photography &amp; Videography</a>
+            <a href="blog.html#post-live-streaming-broadcasting">Live Streaming &amp; Broadcasting</a>
+            <a href="blog.html#post-media-video-production">Media &amp; Video Production</a>
+            <a href="blog.html#post-podcast-interview-audio-production">Podcast, Interview &amp; Audio Production</a>
+            <a href="blog.html#post-laptop-computer-printer-equipment">Laptop, Computer &amp; Printer Equipment</a>
+            <a href="blog.html#post-event-internet-networking">Event Internet &amp; Networking</a>
+            <a href="blog.html#post-conference-seminar-corporate-events">Conference, Seminar &amp; Corporate Events</a>
+            <a href="blog.html#post-event-design-branding-displays">Event Design, Branding &amp; Displays</a>
+            <a href="blog.html#post-full-event-production">Full Event Production</a>
+            <a href="blog.html#post-event-equipment-maintenance-technical-services">Event Equipment Maintenance &amp;
+              Technical Services</a>
+            <a href="blog.html#post-event-equipment-production-packages">Event Equipment &amp; Production Packages</a>
+            <a href="blog.html#post-event-planning-coordination-management">Event Planning, Coordination &amp;
+              Management</a>
+            <a href="blog.html#post-event-crew-production-personnel">Event Crew &amp; Production Personnel</a>
+            <a href="blog.html#post-event-content-social-media-coverage">Event Content &amp; Social Media Coverage</a>
+            <a href="blog.html#post-event-recording-archiving">Event Recording &amp; Archiving</a>
+            <a href="blog.html#post-presentation-conference-technology">Presentation &amp; Conference Technology</a>
+            <a href="blog.html#post-hybrid-remote-participation">Hybrid &amp; Remote Participation</a>
+            <a href="blog.html#post-event-recording-audio">Event Recording Audio</a>
+            <a href="blog.html#post-event-power-infrastructure">Event Power &amp; Infrastructure</a>
+            <a href="blog.html#post-outdoor-event-technical-infrastructure">Outdoor Event Technical Infrastructure</a>
+            <a href="blog.html#post-event-safety-technical-compliance">Event Safety &amp; Technical Compliance</a>
+            <a href="blog.html#post-exhibition-trade-show-technology">Exhibition &amp; Trade Show Technology</a>
+            <a href="blog.html#post-awards-gala-special-events">Awards, Gala &amp; Special Events</a>
+            <a href="blog.html#post-government-institutional-events">Government &amp; Institutional Events</a>
+            <a href="blog.html#post-religious-event-technology-production">Religious Event Technology &amp;
+              Production</a>
+            <a href="blog.html#post-event-registration-audience-technology">Event Registration &amp; Audience
+              Technology</a>
+            <a href="blog.html#post-equipment-transport-event-logistics">Equipment Transport &amp; Event Logistics</a>
+            <a href="blog.html#post-pre-event-testing-rehearsal">Pre-Event Testing &amp; Rehearsal</a>
+            <a href="blog.html#post-specialized-visual-production">Specialized Visual Production</a>
+            <a href="blog.html#post-event-photography-add-on-services">Event Photography Add-On Services</a>
+            <a href="blog.html#post-digital-media-delivery-archiving">Digital Media Delivery &amp; Archiving</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <span>© 2020–2026 KADIS.COM.NG · All Rights Reserved</span>
+        <div class="social-row">
+          <a href="https://web.facebook.com/kadisdigitals" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/kadisdigitals" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/@kadisdigitals" aria-label="YouTube">yt</a>
+          <a href="https://www.tiktok.com/@kadisdigitals" aria-label="TikTok">tt</a>
+        </div>
+        <span>Powered by E-Franky Global Services Limited</span>
+      </div>
+    </div>
+  </footer>
+<a class="wa-float" href="https://wa.me/2348061379390" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+const SUPABASE_URL='https://rsygjttdwptbxsgfievo.supabase.co', SUPABASE_KEY='sb_publishable_o3TGYm2cKC0D_fIWy6T7VA_SjpiYBIq';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=v=>String(v).replace(/[^#\w(),.% -]/g,'');
+const OK={B:'b',STRONG:'b',I:'i',EM:'i',U:'u',S:'s',STRIKE:'s',H1:'h2',H2:'h2',H3:'h3',H4:'h3',BLOCKQUOTE:'blockquote',UL:'ul',OL:'ol',LI:'li',P:'p',DIV:'p'};
+function clean(html){
+  const d=document.createElement('div');d.innerHTML=html;
+  d.querySelectorAll('script,style,iframe,object,svg,img,table').forEach(e=>e.remove());
+  const w=n=>{let o='';n.childNodes.forEach(c=>{
+    if(c.nodeType===3){o+=esc(c.nodeValue);return}if(c.nodeType!==1)return;
+    const t=c.tagName,i=w(c);
+    if(t==='BR'){o+='<br>';return}
+    if(t==='A'){const h=c.getAttribute('href')||'';o+=/^(https?:|mailto:|tel:)/i.test(h)?`<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${i}</a>`:i;return}
+    if(OK[t]){o+=`<${OK[t]}>${i}</${OK[t]}>`;return}
+    if(t==='SPAN'||t==='FONT'){let s='';const col=c.style.color,bg=c.style.backgroundColor;
+      if(col)s+=`color:${css(col)};`;if(bg)s+=`background-color:${css(bg)};`;o+=s?`<span style="${s}">${i}</span>`:i;return}
+    o+=i});return o};
+  return w(d)
+}
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||'').replace(/\s+/g,' ').trim()};
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const nav=document.querySelector('nav');
+nav.querySelector('.nav-toggle').onclick=()=>nav.classList.toggle('menu-open');
+document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+/*PAGEJS*/
+const box=document.getElementById('posts');
+(async()=>{
+  try{
+    const {data,error}=await sb.from('posts').select('slug,title,cat,body,img_url,read_mins,created_at').eq('published',true).order('created_at',{ascending:false});
+    if(error)throw error;
+    if(!data||!data.length){box.innerHTML='<p class="empty">New guides are on the way. In the meantime, <a href="https://wa.me/2348061379390" style="color:var(--amber-soft)">message us on WhatsApp</a> with any question.</p>';return}
+    box.innerHTML=data.map(p=>{
+      const img=/^https?:\/\//.test(p.img_url||'')?p.img_url:'';
+      const ex=plain(p.body);
+      return `<a class="pc" href="/post?slug=${encodeURIComponent(p.slug)}">
+        <div class="pc-img">${img?`<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy">`:''}</div>
+        <div class="pc-b"><span class="pc-c">${esc(p.cat)}</span><h2>${esc(p.title)}</h2>
+        <p>${esc(ex.slice(0,150))}${ex.length>150?'…':''}</p>
+        <div class="pc-m"><span>${fmt(p.created_at)} · ${+p.read_mins||1} min read</span><b>Read guide →</b></div></div></a>`}).join('');
+  }catch(e){
+    console.warn('Blog unavailable:',e);
+    box.innerHTML='<p class="empty">Our guides are taking a moment to load. Please refresh shortly — or <a href="https://wa.me/2348061379390" style="color:var(--amber-soft)">message us on WhatsApp</a> if you need an answer now.</p>';
+  }
+})();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

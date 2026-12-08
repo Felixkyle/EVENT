@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /eventblogAdmin
+Disallow: /Addproduct
+Disallow: /admin
+Disallow: /post.html
+
+Sitemap: https://eventmedia.kadisdigitals.com/sitemap.xml
